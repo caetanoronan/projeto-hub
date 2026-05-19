@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App de Levantamento — Biodiversidade Marinha</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      const savedMode = localStorage.getItem('theme-mode') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedMode);
+    </script>
+    <style>
+      .survey-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .form-section {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        background: var(--surface);
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 14px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: border-color 200ms ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .btn-submit {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+        color: #041016;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 140ms ease;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-submit:active {
+        transform: scale(0.98);
+      }
+
+      .btn-export {
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-strong);
+        color: var(--text);
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.88rem;
+        transition: background 200ms ease;
+      }
+
+      .btn-export:hover {
+        background: var(--surface);
+      }
+
+      .btn-delete {
+        padding: 6px 10px;
+        border: 1px solid rgba(255, 100, 100, 0.3);
+        border-radius: 999px;
+        background: rgba(255, 100, 100, 0.05);
+        color: #ff6464;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+
+      .btn-delete:hover {
+        background: rgba(255, 100, 100, 0.1);
+      }
+
+      .survey-records {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .record-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        background: var(--surface);
+        transition: transform 180ms ease, background 300ms ease;
+      }
+
+      .record-card:hover {
+        transform: translateY(-2px);
+        background: var(--surface-strong);
+      }
+
+      .record-card h4 {
+        margin: 0 0 8px;
+        color: var(--accent-strong);
+      }
+
+      .record-card p {
+        margin: 4px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .record-meta {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .record-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 14px;
+        background: var(--surface);
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent-strong);
+        margin: 0;
+      }
+
+      .stat-label {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+      }
+
+      .empty-state p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">🌙</button>
+      <a href="../index.html" class="button button-secondary">← Voltar ao Portal</a>
+
+      <header style="margin-top:18px; margin-bottom:14px">
+        <h1>App de Levantamento — Biodiversidade Marinha</h1>
+        <p class="lede">Registre observações de espécies, locais e características ecológicas.</p>
+      </header>
+
+      <div class="survey-container">
+        <!-- Formulário -->
+        <section class="form-section">
+          <h3 style="margin-top:0; color:var(--accent-strong)">📝 Novo Registro</h3>
+          <form id="survey-form">
+            <div class="form-group">
+              <label for="species">Espécie (Nome comum / científico)</label>
+              <input type="text" id="species" placeholder="Ex: Ulva lactuca / Alface do mar" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="type">Tipo de Organismo</label>
+                <select id="type" required>
+                  <option value="">Selecione...</option>
+                  <option value="alga">Alga</option>
+                  <option value="macrofita">Macrófita</option>
+                  <option value="invertebrado">Invertebrado</option>
+                  <option value="vertebrado">Vertebrado</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="location">Local (Baía / Região)</label>
+                <input type="text" id="location" placeholder="Ex: Baía Sul, Armação" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Data da Observação</label>
+                <input type="date" id="date" required />
+              </div>
+
+              <div class="form-group">
+                <label for="depth">Profundidade (metros)</label>
+                <input type="number" id="depth" placeholder="0-50" min="0" step="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Observações</label>
+              <textarea id="notes" placeholder="Características, comportamento, densidade, etc." rows="4"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">✓ Registrar Observação</button>
+          </form>
+        </section>
+
+        <!-- Estatísticas -->
+        <section class="stats">
+          <article class="stat-card">
+            <p class="stat-number" id="total-count">0</p>
+            <p class="stat-label">Total de Registros</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-number" id="species-count">0</p>
+            <p class="stat-label">Espécies Únicas</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-number" id="location-count">0</p>
+            <p class="stat-label">Locais Visitados</p>
+          </article>
+        </section>
+
+        <!-- Ações -->
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+          <button id="export-btn" class="btn-export">📥 Exportar CSV</button>
+          <button id="clear-btn" class="btn-export" style="color:#ff6464; border-color:rgba(255,100,100,0.3);">🗑️ Limpar Dados</button>
+        </div>
+
+        <!-- Registros -->
+        <section>
+          <h3 style="color:var(--accent-strong)">📊 Registros</h3>
+          <div id="records-container"></div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('survey-form');
+      const recordsContainer = document.getElementById('records-container');
+      const exportBtn = document.getElementById('export-btn');
+      const clearBtn = document.getElementById('clear-btn');
+      const themeToggle = document.getElementById('theme-toggle');
+      const htmlEl = document.documentElement;
+
+      // Theme toggle
+      function updateThemeToggle() {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+      }
+      updateThemeToggle();
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme-mode', newTheme);
+        updateThemeToggle();
+      });
+
+      // Get records from localStorage
+      function getRecords() {
+        const data = localStorage.getItem('survey_records');
+        return data ? JSON.parse(data) : [];
+      }
+
+      // Save record
+      function saveRecord(record) {
+        const records = getRecords();
+        records.push({
+          ...record,
+          id: Date.now(),
+          timestamp: new Date().toLocaleString('pt-BR')
+        });
+        localStorage.setItem('survey_records', JSON.stringify(records));
+      }
+
+      // Delete record
+      function deleteRecord(id) {
+        let records = getRecords();
+        records = records.filter(r => r.id !== id);
+        localStorage.setItem('survey_records', JSON.stringify(records));
+        renderRecords();
+        updateStats();
+      }
+
+      // Update statistics
+      function updateStats() {
+        const records = getRecords();
+        document.getElementById('total-count').textContent = records.length;
+        const uniqueSpecies = new Set(records.map(r => r.species)).size;
+        document.getElementById('species-count').textContent = uniqueSpecies;
+        const uniqueLocations = new Set(records.map(r => r.location)).size;
+        document.getElementById('location-count').textContent = uniqueLocations;
+      }
+
+      // Render records
+      function renderRecords() {
+        const records = getRecords();
+        recordsContainer.innerHTML = '';
+
+        if (records.length === 0) {
+          recordsContainer.innerHTML = '<div class="empty-state"><p>Nenhum registro ainda. Comece adicionando uma observação!</p></div>';
+          return;
+        }
+
+        records.reverse().forEach(record => {
+          const card = document.createElement('article');
+          card.className = 'record-card';
+          card.innerHTML = `
+            <h4>${record.species}</h4>
+            <p><strong>Tipo:</strong> ${record.type}</p>
+            <p><strong>Local:</strong> ${record.location}</p>
+            <p><strong>Data:</strong> ${record.date}</p>
+            ${record.depth ? `<p><strong>Profundidade:</strong> ${record.depth}m</p>` : ''}
+            ${record.notes ? `<p><strong>Observações:</strong> ${record.notes}</p>` : ''}
+            <div class="record-meta">
+              <span>Registrado: ${record.timestamp}</span>
+            </div>
+            <div class="record-actions">
+              <button class="btn-delete" onclick="deleteRecord(${record.id})">Remover</button>
+            </div>
+          `;
+          recordsContainer.appendChild(card);
+        });
+      }
+
+      // Form submit
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const record = {
+          species: document.getElementById('species').value,
+          type: document.getElementById('type').value,
+          location: document.getElementById('location').value,
+          date: document.getElementById('date').value,
+          depth: document.getElementById('depth').value || null,
+          notes: document.getElementById('notes').value
+        };
+        saveRecord(record);
+        form.reset();
+        renderRecords();
+        updateStats();
+        document.getElementById('species').focus();
+      });
+
+      // Export to CSV
+      exportBtn.addEventListener('click', () => {
+        const records = getRecords();
+        if (records.length === 0) {
+          alert('Nenhum registro para exportar.');
+          return;
+        }
+        let csv = 'Espécie,Tipo,Local,Data,Profundidade (m),Observações,Registrado em\n';
+        records.forEach(r => {
+          csv += `"${r.species}","${r.type}","${r.location}","${r.date}","${r.depth || ''}","${(r.notes || '').replace(/"/g, '""')}","${r.timestamp}"\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `levantamento_${new Date().toISOString().split('T')[0]}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Clear all records
+      clearBtn.addEventListener('click', () => {
+        if (confirm('Tem certeza que deseja limpar todos os registros? Esta ação não pode ser desfeita.')) {
+          localStorage.removeItem('survey_records');
+          renderRecords();
+          updateStats();
+        }
+      });
+
+      // Initial render
+      renderRecords();
+      updateStats();
+    </script>
+  </body>
+</html>

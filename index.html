@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portal centralizador dos produtos de pesquisa, campo, biodiversidade marinha, sensoriamento remoto e gestao costeira."
+    />
+    <title>Projeto Hub | Ecossistema Digital Costeiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      const savedTheme = localStorage.getItem("hub-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+  </head>
+  <body>
+    <div class="ocean-backdrop" aria-hidden="true">
+      <svg class="backdrop-organism fish-school" viewBox="0 0 420 160" role="img">
+        <path d="M24 42c28-25 70-26 105-5l24-17v45l-24-17c-35 22-77 20-105-6Z" />
+        <circle cx="106" cy="38" r="4" />
+        <path d="M162 110c24-21 60-22 90-4l21-15v39l-21-15c-30 19-66 17-90-5Z" />
+        <circle cx="232" cy="107" r="3" />
+        <path d="M286 52c20-17 50-18 75-3l18-13v33l-18-13c-25 16-55 15-75-4Z" />
+        <circle cx="346" cy="50" r="3" />
+      </svg>
+      <svg class="backdrop-organism jellyfish" viewBox="0 0 160 210" role="img">
+        <path d="M28 76C28 36 52 15 82 15s50 22 50 61H28Z" />
+        <path d="M35 76c8 17 22 25 45 25s38-8 45-25" />
+        <path d="M52 98c-14 27 12 45-4 75" />
+        <path d="M78 100c-8 29 13 52-2 86" />
+        <path d="M103 98c-15 31 10 52-8 80" />
+      </svg>
+      <svg class="backdrop-organism reef-left" viewBox="0 0 220 220" role="img">
+        <path d="M38 210c-8-52 4-95 36-132" />
+        <path d="M92 210c-17-64-5-123 40-177" />
+        <path d="M150 210c-12-50 0-93 38-128" />
+        <path d="M73 108c-25-10-38-28-38-54" />
+        <path d="M130 120c31-14 46-39 43-74" />
+        <path d="M108 210V92M108 124c-26-11-39-29-38-55M108 150c28-8 45-28 48-60" />
+      </svg>
+      <svg class="backdrop-organism shell" viewBox="0 0 130 110" role="img">
+        <path d="M18 91c4-43 23-71 48-76 25 5 44 33 48 76H18Z" />
+        <path d="M66 16v75M42 26c13 18 21 40 24 65M90 26c-13 18-21 40-24 65M25 58c16 8 29 19 41 33M107 58c-16 8-29 19-41 33" />
+      </svg>
+    </div>
+    <div class="page-shell">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema">
+        Tema
+      </button>
+
+      <header class="hero" id="topo">
+        <div class="marine-life" aria-hidden="true">
+          <svg class="marine-icon fish-one" viewBox="0 0 120 60" role="img">
+            <path d="M11 30c20-22 52-24 79-6l19-13v38L90 36C63 54 31 52 11 30Z" />
+            <circle cx="76" cy="27" r="4" />
+          </svg>
+          <svg class="marine-icon turtle" viewBox="0 0 120 74" role="img">
+            <ellipse cx="60" cy="38" rx="35" ry="22" />
+            <circle cx="100" cy="37" r="10" />
+            <ellipse cx="32" cy="16" rx="14" ry="6" transform="rotate(-28 32 16)" />
+            <ellipse cx="32" cy="60" rx="14" ry="6" transform="rotate(28 32 60)" />
+            <ellipse cx="75" cy="14" rx="13" ry="5" transform="rotate(28 75 14)" />
+            <ellipse cx="75" cy="62" rx="13" ry="5" transform="rotate(-28 75 62)" />
+          </svg>
+          <svg class="marine-icon seaweed" viewBox="0 0 110 120" role="img">
+            <path d="M24 116C15 82 18 54 35 22" />
+            <path d="M52 116C43 82 47 45 69 10" />
+            <path d="M78 116C66 82 72 58 94 28" />
+            <path d="M34 63c-14-8-20-20-18-33" />
+            <path d="M65 72c16-9 23-23 21-42" />
+          </svg>
+          <svg class="marine-icon starfish" viewBox="0 0 100 96" role="img">
+            <path d="M50 6l11 30 32-1-26 19 11 31-28-19-28 19 11-31L7 35l32 1L50 6Z" />
+          </svg>
+          <svg class="marine-icon coral" viewBox="0 0 120 100" role="img">
+            <path d="M60 96V50M60 58C45 52 37 39 39 22M60 66c18-7 27-20 25-42M60 76c-20 0-32-10-37-28M60 84c23 0 35-10 40-29" />
+            <path d="M39 22c8 0 13 5 14 13M85 24c-9 0-14 6-14 16M23 48c8-4 16-3 23 3M100 55c-9-4-17-2-24 5" />
+          </svg>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Hub do Projeto</p>
+          <h1>Ecossistema digital para pesquisa e gest&atilde;o costeira.</h1>
+          <p class="lede">
+            Um portal central para conectar biodiversidade marinha, opera&ccedil;&otilde;es
+            de campo, sensoriamento remoto, protocolos de coleta e iniciativas de
+            conserva&ccedil;&atilde;o em uma experi&ecirc;ncia &uacute;nica de navega&ccedil;&atilde;o.
+          </p>
+          <nav class="hero-actions" aria-label="Navega&ccedil;&atilde;o principal">
+            <a class="button primary" href="#apps">Apps de campo</a>
+            <a class="button secondary" href="#produtos">Explorar produtos</a>
+            <a class="button ghost" href="#codigo">Dados e c&oacute;digo</a>
+          </nav>
+        </div>
+
+        <aside class="hero-board" aria-label="Resumo do portal">
+          <div class="metric-card large">
+            <span>Produtos integrados</span>
+            <strong>14</strong>
+            <p>12 frentes de produto e 2 aplicativos operacionais para coleta em campo.</p>
+          </div>
+          <div class="metric-card">
+            <span>Categorias</span>
+            <strong>4</strong>
+          </div>
+          <div class="metric-card">
+            <span>Formato</span>
+            <strong class="metric-text">GitHub Pages</strong>
+          </div>
+        </aside>
+      </header>
+
+      <main>
+        <section class="section-heading" id="apps">
+          <div>
+            <p class="eyebrow">Categoria operacional</p>
+            <h2>Apps de Campo</h2>
+          </div>
+          <p>
+            Ferramentas m&oacute;veis para transformar observa&ccedil;&otilde;es em dados
+            estruturados desde o cost&atilde;o, reduzindo perda de contexto entre
+            planejamento, coleta e publica&ccedil;&atilde;o.
+          </p>
+        </section>
+
+        <section class="app-grid" aria-label="Aplicativos de campo">
+          <article class="feature-card app-card">
+            <span class="card-label">App 01</span>
+            <h3>Levantamento de Macroalgas</h3>
+            <p>
+              Formul&aacute;rio m&oacute;vel para registrar ocorr&ecirc;ncias, locais,
+              substratos e observa&ccedil;&otilde;es ecol&oacute;gicas durante campanhas.
+            </p>
+            <a
+              class="card-action"
+              href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/03_formularios/app_campo_macroalgas.html"
+              target="_blank"
+              rel="noopener"
+            >
+              Abrir app
+            </a>
+          </article>
+
+          <article class="feature-card app-card">
+            <span class="card-label">App 02</span>
+            <h3>Opera&ccedil;&otilde;es com Drones</h3>
+            <p>
+              Apoio ao planejamento de voo, registro operacional e padroniza&ccedil;&atilde;o
+              de aerofotogrametria em cost&otilde;es rochosos.
+            </p>
+            <a
+              class="card-action"
+              href="https://caetanoronan.github.io/operacoes-drones-costoes/app_campo_drones.html"
+              target="_blank"
+              rel="noopener"
+            >
+              Abrir app
+            </a>
+          </article>
+        </section>
+
+        <section class="section-heading" id="produtos">
+          <div>
+            <p class="eyebrow">Mapa do ecossistema</p>
+            <h2>Produtos do Hub</h2>
+          </div>
+          <p>
+            A organiza&ccedil;&atilde;o em Bento Grid ajuda banca, colaboradores e parceiros
+            institucionais a enxergar o projeto como uma plataforma integrada, sem
+            esconder a independ&ecirc;ncia de cada produto.
+          </p>
+        </section>
+
+        <section class="bento-grid" aria-label="Produtos organizados por categoria">
+          <article class="category-card category-bio span-2">
+            <span class="card-label">Biodiversidade e Taxonomia Marinha</span>
+            <h3>Dados ecol&oacute;gicos, rela&ccedil;&otilde;es filogen&eacute;ticas e distribui&ccedil;&atilde;o de esp&eacute;cies.</h3>
+            <p>
+              Produtos voltados ao levantamento, interpreta&ccedil;&atilde;o e comunica&ccedil;&atilde;o
+              da diversidade de macr&oacute;fitas e fitobentos costeiros.
+            </p>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">01</span>
+            <h3>Cladograma Interativo de Macr&oacute;fitas</h3>
+            <p>Visualiza&ccedil;&atilde;o das rela&ccedil;&otilde;es filogen&eacute;ticas e dados das esp&eacute;cies.</p>
+            <a href="https://caetanoronan.github.io/Cladograma_macrofitas/" target="_blank" rel="noopener">Abrir projeto</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">02</span>
+            <h3>Fitobentos das Ilhas Costeiras de SC</h3>
+            <p>Cat&aacute;logo e distribui&ccedil;&atilde;o da flora bent&ocirc;nica nas ilhas costeiras.</p>
+            <a href="https://caetanoronan.github.io/Fitobentos-ilhas-costeiras-sc/" target="_blank" rel="noopener">Abrir projeto</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">03</span>
+            <h3>Macr&oacute;fitas Marinhas das Ba&iacute;as</h3>
+            <p>Levantamento espec&iacute;fico das ba&iacute;as da Ilha de Santa Catarina.</p>
+            <a href="https://caetanoronan.github.io/Macr-fitas-Marinhas-das-Baias-da-Ilha-de-Santa-Catarina/" target="_blank" rel="noopener">Abrir projeto</a>
+          </article>
+
+          <article class="product-card featured">
+            <span class="product-number">04</span>
+            <h3>Prot&oacute;tipo Temporal de Macroalgas</h3>
+            <p>Evolu&ccedil;&atilde;o espacial e temporal das comunidades de macroalgas.</p>
+            <a href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/" target="_blank" rel="noopener">Acessar plataforma</a>
+          </article>
+
+          <article class="category-card category-tech span-2">
+            <span class="card-label">Tecnologias e Protocolos de Campo</span>
+            <h3>Sensoriamento remoto, mapas, turbidez e padroniza&ccedil;&atilde;o operacional.</h3>
+            <p>
+              Ferramentas para integrar coleta, processamento &oacute;ptico, espacializa&ccedil;&atilde;o
+              e publica&ccedil;&atilde;o dos dados ambientais.
+            </p>
+          </article>
+
+          <article class="product-card wide">
+            <span class="product-number">05</span>
+            <h3>Opera&ccedil;&otilde;es de Drones em Cost&otilde;es</h3>
+            <p>Protocolo de aerofotogrametria, planejamento de voo e processamento de imagens.</p>
+            <div class="link-row">
+              <a href="https://caetanoronan.github.io/operacoes-drones-costoes/Apresentacao_Drones_Costoes.html" target="_blank" rel="noopener">Ver metodologia</a>
+              <a href="https://caetanoronan.github.io/operacoes-drones-costoes/app_campo_drones.html" target="_blank" rel="noopener">App de campo</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">06</span>
+            <h3>HydroColor e Turbidez</h3>
+            <p>Guia interativo para estimativa de turbidez e reflect&acirc;ncia via smartphone.</p>
+            <a href="https://caetanoronan.github.io/Hydro_color/" target="_blank" rel="noopener">Abrir aplicativo</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">07</span>
+            <h3>Integra&ccedil;&atilde;o de Dados</h3>
+            <p>Consolida&ccedil;&atilde;o e espacializa&ccedil;&atilde;o de dados hist&oacute;ricos e contempor&acirc;neos.</p>
+            <a href="https://caetanoronan.github.io/macrofitas-baia-ilha-sc-integracao/" target="_blank" rel="noopener">Explorar mapas</a>
+          </article>
+
+          <article class="category-card category-extension span-2">
+            <span class="card-label">Gest&atilde;o Institucional e Extens&atilde;o</span>
+            <h3>Projetos, tutoriais e documenta&ccedil;&atilde;o para atua&ccedil;&atilde;o em rede.</h3>
+            <p>
+              Produtos que organizam comunica&ccedil;&atilde;o, governan&ccedil;a, extens&atilde;o
+              universit&aacute;ria e preserva&ccedil;&atilde;o socioambiental.
+            </p>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">08</span>
+            <h3>Instituto Olokun</h3>
+            <p>Portal e documenta&ccedil;&atilde;o de projetos de preserva&ccedil;&atilde;o e sustentabilidade costeira.</p>
+            <a href="https://caetanoronan.github.io/olokun-website/docs/mini_curso_traducao_capa_indice.html" target="_blank" rel="noopener">Abrir recurso</a>
+          </article>
+
+          <article class="product-card featured">
+            <span class="product-number">09</span>
+            <h3>Prot&oacute;tipo Arma&ccedil;&atilde;o</h3>
+            <p>Painel focado em a&ccedil;&otilde;es, dados locais e articula&ccedil;&atilde;o comunit&aacute;ria.</p>
+            <a href="https://caetanoronan.github.io/prototipo-armacao/" target="_blank" rel="noopener">Abrir projeto</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">10</span>
+            <h3>Tutorial LAFIC</h3>
+            <p>Guias e padroniza&ccedil;&atilde;o de processos para pesquisadores e bolsistas.</p>
+            <a href="https://caetanoronan.github.io/labficol-tutorial/" target="_blank" rel="noopener">Abrir tutorial</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">11</span>
+            <h3>Apresenta&ccedil;&atilde;o de Macr&oacute;fitas</h3>
+            <p>Material de apresenta&ccedil;&atilde;o p&uacute;blica sobre macr&oacute;fitas marinhas.</p>
+            <div class="link-row">
+              <a href="https://caetanoronan.github.io/projeto-mestrado-marinho/Apresentacao_Macrofitas_Publica.html" target="_blank" rel="noopener">Fonte</a>
+            </div>
+          </article>
+
+          <article class="product-card wide">
+            <span class="product-number">14</span>
+            <h3>Metodologia Master</h3>
+            <p>
+              P&aacute;gina rastre&aacute;vel da metodologia do mestrado, com desenho amostral,
+              habitat, geoprocessamento, IAH, SDMs e par&acirc;metros congelados.
+            </p>
+            <a href="https://invited-vole-f6a.notion.site/Mestrado-Macr-fitas-Marinhas-SC-3805348b7a414a6490b397bdc425040a" target="_blank" rel="noopener">Fonte</a>
+          </article>
+
+          <article class="product-card">
+            <span class="product-number">12</span>
+            <h3>Termo de Conduta</h3>
+            <p>Documento jur&iacute;dico sobre seguran&ccedil;a, conviv&ecirc;ncia e conduta LAFIC/UFSC.</p>
+            <div class="link-row">
+              <a href="https://caetanoronan.github.io/termo-de-conduta-etica-seguranca-e-convivencia/Prototipo_Arma%C3%A7%C3%A3o/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=pt" target="_blank" rel="noopener">Fonte</a>
+            </div>
+          </article>
+
+          <article class="product-card wide featured">
+            <span class="product-number">13</span>
+            <h3>App de Levantamento de Biodiversidade Marinha</h3>
+            <p>
+              Aplicativo funcional local para registrar observa&ccedil;&otilde;es de esp&eacute;cies,
+              locais e caracter&iacute;sticas ecol&oacute;gicas.
+            </p>
+            <a href="pages/app-levantamento.html">Abrir app local</a>
+          </article>
+        </section>
+
+        <section class="open-section" id="codigo">
+          <div>
+            <p class="eyebrow">Ci&ecirc;ncia aberta</p>
+            <h2>Dados, c&oacute;digo e documenta&ccedil;&atilde;o em um ponto de entrada.</h2>
+          </div>
+          <div class="open-panel">
+            <p>
+              O Hub funciona como guarda-chuva p&uacute;blico para os reposit&oacute;rios,
+              prot&oacute;tipos, camadas geoespaciais e scripts associados ao ecossistema
+              de pesquisa.
+            </p>
+            <div class="open-actions">
+              <a class="button primary" href="pages/recursos.html">Ver todos os recursos</a>
+              <a class="button secondary" href="Previa_hub.html">Abrir pr&eacute;via do Hub</a>
+              <a class="button secondary" href="https://github.com/caetanoronan" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Projeto Hub &copy; 2026</span>
+        <a href="#topo">Voltar ao topo</a>
+        <span>LAFIC / UFSC</span>
+      </footer>
+    </div>
+
+    <script>
+      const themeToggle = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+
+      function updateThemeLabel() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        themeToggle.textContent = isDark ? "Claro" : "Escuro";
+      }
+
+      updateThemeLabel();
+
+      themeToggle.addEventListener("click", () => {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        localStorage.setItem("hub-theme", nextTheme);
+        updateThemeLabel();
+      });
+    </script>
+  </body>
+</html>

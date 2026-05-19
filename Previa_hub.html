@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecossistema Digital de Monitoramento Costeiro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Urbanist:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #030a16;
+      --card: #0a1424;
+      --card-hover: #0f1f38;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00d1ff; /* Ciano Tecnológico */
+      --accent-rgb: 0, 209, 255;
+      --secondary: #ff7a59; /* Laranja Ativo */
+      --secondary-rgb: 255, 122, 89;
+      --green: #10b981; /* Verde Sucesso para Apps de Campo */
+      --green-rgb: 16, 185, 129;
+      --border: rgba(255, 255, 255, 0.06);
+    }
+
+    :root.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-rgb: 2, 132, 199;
+      --secondary: #ea580c;
+      --secondary-rgb: 234, 88, 12;
+      --green: #059669;
+      --green-rgb: 5, 150, 105;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* NAV & HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-family: 'Urbanist', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* BENTO GRID CATEGORIES */
+    .section-title {
+      font-family: 'Urbanist', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title.field-apps {
+      color: var(--green);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    /* CARDS */
+    .bento-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      background-color: var(--card-hover);
+      border-color: rgba(var(--accent-rgb), 0.3);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .bento-card.field-app-card:hover {
+      border-color: rgba(var(--green-rgb), 0.4);
+    }
+
+    .card-icon {
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .field-app-card .card-icon {
+      color: var(--green);
+    }
+
+    .bento-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .bento-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(var(--accent-rgb), 0.1);
+      color: var(--accent);
+    }
+
+    .field-app-card .badge {
+      background: rgba(var(--green-rgb), 0.12);
+      color: var(--green);
+    }
+
+    .bento-card.featured .badge {
+      background: rgba(255, 122, 89, 0.1);
+      color: var(--secondary);
+    }
+
+    .btn-link {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+
+    .bento-card:hover .btn-link {
+      color: var(--accent);
+    }
+
+    .field-app-card:hover .btn-link {
+      color: var(--green);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Plataforma de Monitoramento Costeiro Inteligente</h1>
+        <p>Integração de dados ecológicos, sensoriamento remoto e preservação de ecossistemas marinhos</p>
+      </div>
+      <button id="themeToggle" class="theme-btn">
+        <i class="fa-solid fa-moon"></i> <span>Alternar Tema</span>
+      </button>
+    </header>
+
+    <!-- CATEGORIA 1: APPS DE CAMPO (COLETA ATIVA) -->
+    <div class="section-title field-apps">
+      <i class="fa-solid fa-mobile-button"></i> Aplicativos de Campo & Coleta Ativa (Real-Time)
+    </div>
+    <div class="bento-grid">
+
+      <div class="bento-card field-app-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-clipboard-question"></i></div>
+          <h3>Formulário de Campo: Macroalgas</h3>
+          <p>Aplicativo móvel desenvolvido para a inserção padronizada de dados amostrais em campo, inventários florísticos e registro de ocorrências de macroalgas nas baías.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Coleta Ativa</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/03_formularios/app_campo_macroalgas.html" target="_blank">Iniciar Coleta <i class="fa-solid fa-play"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card field-app-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+          <h3>Formulário de Campo: Operações com Drones</h3>
+          <p>Interface dedicada ao planejamento operacional, registro de planos de voo, condições meteorológicas locais e inventário de dados de aerofotogrametria em costões rochosos.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Checklist Operacional</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/operacoes-drones-costoes/app_campo_drones.html" target="_blank">Iniciar Checklist <i class="fa-solid fa-play"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CATEGORIA 2: CIÊNCIA & DADOS DE MESTRADO -->
+    <div class="section-title">
+      <i class="fa-solid fa-flask"></i> Análise Ecológica & Dados Científicos
+    </div>
+    <div class="bento-grid">
+
+      <!-- MASTER PLAN NOTION CARD -->
+      <div class="bento-card featured">
+        <div>
+          <div class="card-icon" style="color:var(--secondary);"><i class="fa-solid fa-book-journal-whills"></i></div>
+          <h3>Metodologia Oficial (Master)</h3>
+          <p>Documentação viva e rastreável (Notion) com o desenho amostral completo, fluxo GIS, modelos SDM e protocolos de campo do mestrado.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Protocolo Master</span>
+          <a class="btn-link" href="https://invited-vole-f6a.notion.site/Mestrado-Macr-fitas-Marinhas-SC-3805348b7a414a6490b397bdc425040a" target="_blank">Acessar Notion <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Protótipo Temporal de Macroalgas</h3>
+          <p>Análise geoespacial estruturada da dinâmica temporal e distribuição das comunidades de macroalgas nas Baías da Ilha de Santa Catarina.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Banco de Dados</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/" target="_blank">Explorar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h3>Cladograma Interativo</h3>
+          <p>Visualização dinâmica das relações filogenéticas de macrófitas marinhas, integrando chaves taxonômicas ao mapeamento espacial.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Filogenia</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Cladograma_macrofitas/" target="_blank">Visualizar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>Integração de Dados de Macrófitas</h3>
+          <p>Consolidação de séries históricas e dados amostrais contemporâneos para a compreensão ecológica das Baías de SC.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Integração</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/macrofitas-baia-ilha-sc-integracao/" target="_blank">Acessar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Macrófitas das Baías de SC</h3>
+          <p>Catálogo e mapeamento sistemático detalhado focado nas populações e fitofisionomias de macrófitas marinhas da ilha.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Taxonomia</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Macr-fitas-Marinhas-das-Baias-da-Ilha-de-Santa-Catarina/" target="_blank">Ver Dados <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-water"></i></div>
+          <h3>Fitobentos das Ilhas Costeiras</h3>
+          <p>Mapeamento ecológico e monitoramento da flora bentônica associada aos ecossistemas insulares do litoral catarinense.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Ecologia</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Fitobentos-ilhas-costeiras-sc/" target="_blank">Acessar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIA 3: TECNOLOGIA & METODOLOGIA -->
+    <div class="section-title">
+      <i class="fa-solid fa-sliders"></i> Sensores & Protocolos Tecnológicos
+    </div>
+    <div class="bento-grid">
+
+      <div class="bento-card featured">
+        <div>
+          <div class="card-icon" style="color:var(--secondary);"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <h3>Simulador Óptico HydroColor</h3>
+          <p>Guia metodológico e ferramenta de simulação radiométrica em tempo real para estimativa de turbidez e reflectância de sensoriamento remoto via smartphone.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Sensoriamento Remoto</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/Hydro_color/" target="_blank">Abrir App <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-helicopter"></i></div>
+          <h3>Operações de Drones em Costões</h3>
+          <p>Protocolos de campo aplicados e guia prático para levantamentos aerofotogramétricos e imageamento de alta resolução em costões rochosos.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Aerofotogrametria</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/operacoes-drones-costoes/Apresentacao_Drones_Costoes.html" target="_blank">Ver Guia <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Apresentação Macrófitas Públicas</h3>
+          <p>Defesa e contextualização científica da modelagem metodológica adotada na análise das comunidades vegetais marinhas.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Metodologia Externa</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/projeto-mestrado-marinho/Apresentacao_Macrofitas_Publica.html" target="_blank">Abrir Slides <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIA 4: GESTÃO & EXTENSÃO COMUNITÁRIA -->
+    <div class="section-title">
+      <i class="fa-solid fa-circle-nodes"></i> Extensão, Gestão & Território
+    </div>
+    <div class="bento-grid">
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3>Edital de Voluntários 01/2026</h3>
+          <p>Chamada oficial para seleção de voluntários e estudantes interessados em atuar nas etapas de campo, laboratório e extensão do projeto.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Oportunidade</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/projeto-mestrado-marinho/Edital_Chamada_Voluntarios_01_2026.html" target="_blank">Ler Edital <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Termos de Conduta e Ética</h3>
+          <p>Documento jurídico de compliance estabelecendo as diretrizes de segurança, ética e convivência para a equipe do projeto e do laboratório.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Jurídico & Ética</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/termo-de-conduta-etica-seguranca-e-convivencia/Prototipo_Arma%C3%A7%C3%A3o/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=pt" target="_blank">Acessar Termo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-building-shield"></i></div>
+          <h3>Plataforma Instituto Olokun</h3>
+          <p>Portal institucional focado na governança costeira, transição metodológica para projetos de preservação e sustentabilidade socioambiental.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Institucional</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/olokun-website/docs/mini_curso_traducao_capa_indice.html" target="_blank">Navegar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h3>Protótipo Armação</h3>
+          <p>Painel de dados integrados territoriais focado nas ações socioecológicas e diagnósticos ambientais na Praia da Armação, Florianópolis.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Gestão Local</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/prototipo-armacao/" target="_blank">Acessar Painel <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Tutoriais & Padronização LAFIC</h3>
+          <p>Documentação interna e guias de treinamento para pesquisadores e voluntários do Laboratório de Ficologia.</p>
+        </div>
+        <div class="card-footer">
+          <span class="badge">Capacitação</span>
+          <a class="btn-link" href="https://caetanoronan.github.io/labficol-tutorial/" target="_blank">Aprender <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Ecossistema de Monitoramento Costeiro | UFSC. Desenvolvido com foco em Ciência Aberta.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle (light/dark) com persistência
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const icon = themeToggleBtn.querySelector('i');
+    
+    function applyTheme(t){
+      if(t==='light') {
+        document.documentElement.classList.add('light');
+        icon.className = 'fa-solid fa-sun';
+      } else {
+        document.documentElement.classList.remove('light');
+        icon.className = 'fa-solid fa-moon';
+      }
+    }
+    
+    const savedTheme = localStorage.getItem('hub_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', ()=>{
+      const isLight = document.documentElement.classList.contains('light');
+      const next = isLight ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('hub_theme', next);
+    });
+  </script>
+</body>
+</html>

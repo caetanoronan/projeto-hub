@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Produto — Template</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <a href="../index.html" class="button button-secondary">← Voltar ao Portal</a>
+      <header style="margin-top:18px; margin-bottom:14px">
+        <h1 id="product-title">Título do Produto</h1>
+        <p id="product-lede">Descrição breve do produto.</p>
+      </header>
+
+      <section style="margin-top:12px;">
+        <p>Segue o material embutido (iframe) abaixo. Também há link para a fonte original.</p>
+        <div style="border:1px solid rgba(255,255,255,0.04); border-radius:12px; overflow:hidden;">
+          <iframe id="product-iframe" src="about:blank" style="width:100%; height:640px; border:0; background:#fff0" title="Conteúdo do produto"></iframe>
+        </div>
+        <p style="margin-top:8px; color:var(--muted);">Se o conteúdo não carregar embutido, abra a fonte original: <a id="product-source" href="#" target="_blank">Abrir fonte</a></p>
+      </section>
+    </div>
+    <script>
+      // Este template é genérico; páginas específicas podem sobrescrever com query params
+      const params = new URLSearchParams(location.search);
+      const title = params.get('title') || document.getElementById('product-title').innerText;
+      const src = params.get('src');
+      const sourceLink = params.get('source');
+      if (title) document.getElementById('product-title').innerText = title;
+      if (params.get('lede')) document.getElementById('product-lede').innerText = params.get('lede');
+      if (src) document.getElementById('product-iframe').src = src;
+      if (sourceLink) {
+        const a = document.getElementById('product-source');
+        a.href = sourceLink;
+        a.innerText = sourceLink;
+      }
+    </script>
+  </body>
+</html>

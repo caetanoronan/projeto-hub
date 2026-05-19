@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recursos — Projeto Hub</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      const savedMode = localStorage.getItem('theme-mode') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedMode);
+    </script>
+    <style>
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .resource-item {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        padding: 18px;
+        background: var(--surface);
+        transition: transform 180ms ease, background 300ms ease;
+      }
+      .resource-item:hover {
+        transform: translateY(-2px);
+        background: var(--surface-strong);
+      }
+      .resource-item h4 {
+        margin: 0 0 8px;
+        color: var(--accent-strong);
+      }
+      .resource-item p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .resource-item a {
+        display: inline-flex;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(125, 226, 209, 0.08);
+        border: 1px solid var(--line);
+        color: var(--accent-strong);
+        font-weight: 600;
+        transition: background 200ms ease;
+      }
+      .resource-item a:hover {
+        background: rgba(125, 226, 209, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Alternar tema">🌙</button>
+      <a href="../index.html" class="button button-secondary">← Voltar ao Portal</a>
+      <header style="margin-top:18px; margin-bottom:14px">
+        <h1>Todos os Recursos</h1>
+        <p class="lede">Links completos para projetos, tutoriais e documentação.</p>
+      </header>
+
+      <section class="resources-grid">
+        <article class="resource-item">
+          <h4>Instituto Olokun — Mini Curso</h4>
+          <p>Introdução e índice de conteúdo sobre conservação costeira.</p>
+          <a href="https://caetanoronan.github.io/olokun-website/docs/mini_curso_traducao_capa_indice.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Tutorial LAFIC</h4>
+          <p>Guias e padronização de processos para pesquisadores e bolsistas.</p>
+          <a href="https://caetanoronan.github.io/labficol-tutorial/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Cladograma Macrofitas</h4>
+          <p>Visualização interativa das relações filogenéticas de macrofitas.</p>
+          <a href="https://caetanoronan.github.io/Cladograma_macrofitas/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Apresentação — Macrofitas</h4>
+          <p>Slides e material de apresentação sobre macrofitas marinhas.</p>
+          <a href="https://caetanoronan.github.io/projeto-mestrado-marinho/Apresentacao_Macrofitas_Publica.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Fitobentos — Ilhas Costeiras SC</h4>
+          <p>Catálogo e distribuição da flora bentônica.</p>
+          <a href="https://caetanoronan.github.io/Fitobentos-ilhas-costeiras-sc/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Protótipo Armação</h4>
+          <p>Painel focado em ações e dados locais.</p>
+          <a href="https://caetanoronan.github.io/prototipo-armacao/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Macrófitas Marinhas — Baías SC</h4>
+          <p>Levantamento específico das baías catarinenses.</p>
+          <a href="https://caetanoronan.github.io/Macr-fitas-Marinhas-das-Baias-da-Ilha-de-Santa-Catarina/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Operações Drones — App de Campo</h4>
+          <p>Aplicação para levantamento aerofotogramétrico em costões.</p>
+          <a href="https://caetanoronan.github.io/operacoes-drones-costoes/app_campo_drones.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Operações Drones — Apresentação</h4>
+          <p>Documentação e protocolos de aerofotogrametria.</p>
+          <a href="https://caetanoronan.github.io/operacoes-drones-costoes/Apresentacao_Drones_Costoes.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Protótipo Temporal — App de Campo</h4>
+          <p>Formulário para levantamento temporal de macroalgas.</p>
+          <a href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/03_formularios/app_campo_macroalgas.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Protótipo Temporal — Página Principal</h4>
+          <p>Dashboard principal com dados e visualizações temporais.</p>
+          <a href="https://caetanoronan.github.io/Prototipo-Temporal-de-Macroalgas-Baias-da-Ilha-de-Santa-Catarina/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Integração de Dados / Recursos</h4>
+          <p>Mapas de consolidação e espacialização do banco de dados.</p>
+          <a href="https://caetanoronan.github.io/macrofitas-baia-ilha-sc-integracao/" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Edital — Chamada de Voluntários 2026</h4>
+          <p>Edital para recrutamento de voluntários na pesquisa marinha.</p>
+          <a href="https://caetanoronan.github.io/projeto-mestrado-marinho/Edital_Chamada_Voluntarios_01_2026.html" target="_blank">Abrir</a>
+        </article>
+
+        <article class="resource-item">
+          <h4>Termo de Conduta — Jurídico</h4>
+          <p>Documento de conduta, segurança e convivência LAFIC/UFSC.</p>
+          <a href="https://caetanoronan.github.io/termo-de-conduta-etica-seguranca-e-convivencia/Prototipo_Arma%C3%A7%C3%A3o/juridico/TERMO_CONDUTA_LAFIC_UFSC_JURIDICO.html?lang=pt" target="_blank">Abrir</a>
+        </article>
+      </section>
+    </div>
+
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const htmlEl = document.documentElement;
+      function updateThemeToggle() {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+      }
+      updateThemeToggle();
+      themeToggle.addEventListener('click', () => {
+        const currentTheme = htmlEl.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme-mode', newTheme);
+        updateThemeToggle();
+      });
+    </script>
+  </body>
+</html>
